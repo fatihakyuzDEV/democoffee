@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { api, money, type SessionUser } from "@/lib/client";
+import { display } from "@/lib/fonts";
 
 const customerLinks = [
   ["/shops", "Dükkânlar"],
@@ -43,7 +44,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     <>
       <header className="header">
         <div className="header-inner">
-          <Link href={user ? "/shops" : "/"} className="brand">DemoCoffee</Link>
+          <Link href={user ? "/shops" : "/"} className={`brand ${display.className}`}>DemoCoffee</Link>
           <nav className={staff ? "nav-links staff" : "nav-links customer"}>
             {user?.role === "platform" ? <Link href="/panel">Panel</Link> : null}
             {links.slice(0, 4).map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
